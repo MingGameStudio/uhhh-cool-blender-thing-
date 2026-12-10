@@ -1,13 +1,36 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class EnemySprict : MonoBehaviour
 {
     public float speed = 10.0f;
     public EnemyPath enemyPath;
     int currPointIndex = 0;
+     public int health = 100; 
+    public Slider healthSlider;
+
+    public PlayerEconomy PlayerEconomy;
+    public int moneyReward = 10;
+    
+    public void TakeDamage(int damage)
+    {
+        health -= damage;
+        healthSlider.value = health;
+        if (health <= 0)
+        {
+            Destroy(gameObject);
+            if (PlayerEconomy != null)
+            {
+                PlayerEconomy.money += moneyReward;
+            }
+        }
+    }
 
     void Start()
     {
+        healthSlider.minValue = 0;
+        healthSlider.maxValue = health;
+        healthSlider.value = health;   
         if (enemyPath == null )
         {
             enemyPath = FindFirstObjectByType<EnemyPath>();
@@ -34,5 +57,7 @@ public class EnemySprict : MonoBehaviour
         {
             currPointIndex++;
         }
+   
+   
     }
 }
