@@ -1,0 +1,16 @@
+{
+    "money": 0,
+    "castleHealth": 60,
+    "towers": [],
+    "playerEconomy": {
+        "instanceID": 45138
+    },
+    "castleController": {
+        "instanceID": 45808
+    },
+    "towerbuilder": [
+        {
+            "instanceID": 45882
+        }
+    ]
+}

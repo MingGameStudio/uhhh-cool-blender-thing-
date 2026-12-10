@@ -18,7 +18,11 @@ public class SaveManager : MonoBehaviour
 
         
         string json = JsonUtility.ToJson(this, true);
-        File.WriteAllText("save,json", json);
+        File.WriteAllText("save.json", json);
+        for(int i = 0; i < towerbuilder.Length; i++)
+        {
+            towers[i] = towerbuilder[i].HasTower;
+        }
     }
 
     public void Load()
@@ -28,6 +32,11 @@ public class SaveManager : MonoBehaviour
 
         playerEconomy.money = money;
         castleController.health = castleHealth;
+        for(int i = 0; i < towerbuilder.Length; i++)
+        {
+            towerbuilder[i].HasTower = towers[i];
+            towerbuilder[i].UpdateTower();
+        }
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

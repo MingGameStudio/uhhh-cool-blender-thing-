@@ -23,7 +23,7 @@ public class CastleController : MonoBehaviour
             if (m != null && m.HasProperty("_BlendValue"))
                 m.SetFloat("_BlendValue", 1);
         health -= damage;
-        healthSlider.value = health;
+
         if (health <= 0)
         {
             Destroy(gameObject);
@@ -41,6 +41,6 @@ public class CastleController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        healthSlider.value = health;  
     }
 }

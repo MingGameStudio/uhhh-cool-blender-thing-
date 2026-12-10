@@ -9,6 +9,8 @@ public class Towerbuilder : MonoBehaviour
 
     public PlayerEconomy playerEconomy;
     public int towerCost = 100;
+    public bool HasTower = false;
+
 
     void OnMouseDown()
     {
@@ -16,8 +18,14 @@ public class Towerbuilder : MonoBehaviour
         {
             playerEconomy.money -= towerCost;
             Instantiate(towerPrefab, transform.position, Quaternion.identity);
+            HasTower = true;
         
         }
+    }
+    public void UpdateTower()
+    {
+        if(HasTower)
+            Instantiate(towerPrefab, transform.position, Quaternion.identity);
     }
     
     void OnMouseEnter()
